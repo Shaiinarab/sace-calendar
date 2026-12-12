@@ -12,3 +12,41 @@ footer{max-width:none;padding:1.5rem max(calc((100vw - var(--max))/2),1.2rem);bo
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:2rem}.policy-strip{grid-template-columns:1fr}.section-head{display:block}.section-head>p{margin-top:.5rem}.degree-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.topbar{position:relative;align-items:flex-start;flex-direction:column}.topbar nav{width:100%;overflow-x:auto;white-space:nowrap;gap:.9rem}.hero{padding:2.6rem 1rem}.section{padding:3rem 1rem}.policy-strip{margin:0 1rem 1rem;padding:1rem}.policy-dates{grid-template-columns:1fr}.calendar-day{min-height:63px;padding:.25rem}.day-label{display:none}.calendar-legend{gap:.65rem}.event-list,.degree-grid,.agent-grid{grid-template-columns:1fr}.month-controls{margin-top:1rem;justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* ---------- proposed slots (2026-12-12) ----------
+   A proposed time is drawn differently from a booked event on purpose: dashed,
+   amber-neutral, and always labelled. If this ever looks like a confirmed
+   date, the distinction the calendar policy depends on has been lost. */
+
+.calendar-day.proposed {
+  border-style: dashed;
+  border-color: #c8912a;
+  background: rgba(200, 145, 42, .07);
+}
+
+.proposal-label {
+  color: #c8912a;
+  font-size: .62rem;
+  letter-spacing: .04em;
+}
+
+.proposal-line {
+  display: block;
+  color: #c8912a;
+  border-inline-start: 2px dashed #c8912a;
+  padding-inline-start: .5rem;
+  margin-top: .35rem;
+  font-size: .82rem;
+}
+
+.proposal-line em {
+  font-style: normal;
+  opacity: .75;
+  font-size: .74rem;
+}
+
+.session.proposal {
+  border-inline-start-style: dashed;
+  border-inline-start-color: #c8912a;
+  background: rgba(200, 145, 42, .06);
+}

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "calendar_id": "sace-academic-calendar",
   "title": "SACE — تقویم برنامه‌ها و فعالیت‌ها",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-12",
   "timezone": "Asia/Tehran",
   "locale": "fa-IR",
   "identity": {
@@ -268,6 +268,221 @@
         "start": "1405-09-28",
         "end": "1405-10-14"
       }
+    },
+    {
+      "id": "online-startup-fintech-clinic",
+      "title": "کلینیک آنلاین: از ایده تا معیار موفقیت",
+      "type": "online-workshop",
+      "description_fa": "جلسه آنلاین برای دانشجویانی که یک ایده استارتاپی یا مالی دارند و نمی‌دانند موفقیت را با چه عددی بسنجند. تمرین: نوشتن بریف یک‌صفحه‌ای با معیار موفقیت و غیرهدف. بدون اشاره به هیچ سرویس پولی.",
+      "duration_minutes": 75,
+      "topics": [
+        "صورت مسئله و شاهد آن",
+        "کاربر و کار در حال انجام",
+        "معیار موفقیت و معیار نگهبان",
+        "غیرهدف‌ها"
+      ],
+      "proposed_slots": [
+        {
+          "jalali": "1405-09-23",
+          "gregorian": "2026-12-14",
+          "weekday_fa": "دوشنبه",
+          "start_local": "18:00",
+          "timezone": "Asia/Tehran",
+          "duration_minutes": 75
+        },
+        {
+          "jalali": "1405-09-26",
+          "gregorian": "2026-12-17",
+          "weekday_fa": "پنجشنبه",
+          "start_local": "17:00",
+          "timezone": "Asia/Tehran",
+          "duration_minutes": 75
+        }
+      ],
+      "status": "proposed-unconfirmed",
+      "date": null,
+      "format": "online",
+      "platform": "unconfirmed",
+      "capacity_note_fa": "ظرفیت هر جلسه پیش از اعلام عمومی باید تأیید شود؛ عدد قطعی اعلام نمی‌شود.",
+      "requirements": [
+        "facilitator-confirmation",
+        "online-platform-confirmation",
+        "session-authorization"
+      ],
+      "planning_rule_fa": "ساعت‌های بالا پیشنهادی و تأییدنشده‌اند. یک ساعت فقط پس از تأیید تسهیل‌گر و مجوز جلسه به تاریخ قطعی تبدیل می‌شود.",
+      "note_fa": "این جلسه آنلاین است و به محل یا رایانه نیاز ندارد؛ با این حال همچنان به تسهیل‌گر و مجوز نیاز دارد."
+    },
+    {
+      "id": "online-network-security-lab",
+      "title": "آزمایشگاه آنلاین: سه آسیب‌پذیری وب در محیط مجاز",
+      "type": "online-workshop",
+      "description_fa": "تمرین هدایت‌شده روی لابراتوارهای عمومی و ایزوله (injection، کنترل دسترسی، احراز هویت). هیچ هدفی بیرون از لابراتوار آزمون نمی‌شود و هیچ ابزاری برای دور زدن محدودیت آموزش داده نمی‌شود.",
+      "duration_minutes": 90,
+      "topics": [
+        "مدل تهدید پایه",
+        "injection و کنترل دسترسی",
+        "احراز هویت و نشست",
+        "نوشتن گزارش با روش، نه فقط نتیجه"
+      ],
+      "proposed_slots": [
+        {
+          "jalali": "1405-09-24",
+          "gregorian": "2026-12-15",
+          "weekday_fa": "سه‌شنبه",
+          "start_local": "17:30",
+          "timezone": "Asia/Tehran",
+          "duration_minutes": 75
+        },
+        {
+          "jalali": "1405-09-27",
+          "gregorian": "2026-12-18",
+          "weekday_fa": "جمعه",
+          "start_local": "18:00",
+          "timezone": "Asia/Tehran",
+          "duration_minutes": 75
+        }
+      ],
+      "status": "proposed-unconfirmed",
+      "date": null,
+      "format": "online",
+      "platform": "unconfirmed",
+      "capacity_note_fa": "ظرفیت هر جلسه پیش از اعلام عمومی باید تأیید شود؛ عدد قطعی اعلام نمی‌شود.",
+      "requirements": [
+        "facilitator-confirmation",
+        "online-platform-confirmation",
+        "session-authorization"
+      ],
+      "planning_rule_fa": "ساعت‌های بالا پیشنهادی و تأییدنشده‌اند. یک ساعت فقط پس از تأیید تسهیل‌گر و مجوز جلسه به تاریخ قطعی تبدیل می‌شود.",
+      "note_fa": "این جلسه آنلاین است و به محل یا رایانه نیاز ندارد؛ با این حال همچنان به تسهیل‌گر و مجوز نیاز دارد."
+    },
+    {
+      "id": "online-ai-agents-eval",
+      "title": "کارگاه آنلاین: از درخواست تا عامل، با ارزیابی صادقانه",
+      "type": "online-workshop",
+      "description_fa": "ساخت یک عامل کوچک با دو ابزار و یک مجموعه آزمون ۱۰ نمونه‌ای. تمرکز جلسه روی چیزی است که معمولاً جا می‌افتد: تعیین پاسخ درست پیش از ساخت، و ثبت شکست‌ها. اجرا محلی؛ هیچ کلید API در متن جلسه نیست.",
+      "duration_minutes": 90,
+      "topics": [
+        "درخواست بازبینی‌پذیر",
+        "تعریف ابزار و schema",
+        "مجموعه آزمون ۱۰ نمونه‌ای",
+        "تحلیل شکست و regression"
+      ],
+      "proposed_slots": [
+        {
+          "jalali": "1405-09-25",
+          "gregorian": "2026-12-16",
+          "weekday_fa": "چهارشنبه",
+          "start_local": "18:30",
+          "timezone": "Asia/Tehran",
+          "duration_minutes": 75
+        },
+        {
+          "jalali": "1405-09-28",
+          "gregorian": "2026-12-19",
+          "weekday_fa": "شنبه",
+          "start_local": "17:00",
+          "timezone": "Asia/Tehran",
+          "duration_minutes": 75
+        }
+      ],
+      "status": "proposed-unconfirmed",
+      "date": null,
+      "format": "online",
+      "platform": "unconfirmed",
+      "capacity_note_fa": "ظرفیت هر جلسه پیش از اعلام عمومی باید تأیید شود؛ عدد قطعی اعلام نمی‌شود.",
+      "requirements": [
+        "facilitator-confirmation",
+        "online-platform-confirmation",
+        "session-authorization"
+      ],
+      "planning_rule_fa": "ساعت‌های بالا پیشنهادی و تأییدنشده‌اند. یک ساعت فقط پس از تأیید تسهیل‌گر و مجوز جلسه به تاریخ قطعی تبدیل می‌شود.",
+      "note_fa": "این جلسه آنلاین است و به محل یا رایانه نیاز ندارد؛ با این حال همچنان به تسهیل‌گر و مجوز نیاز دارد."
+    },
+    {
+      "id": "online-research-reading-sprint",
+      "title": "اسپرینت آنلاین مقاله‌خوانی: ادعا و شاهد",
+      "type": "online-workshop",
+      "description_fa": "یک مقاله پیش‌چاپ در یک ساعت: مسئله، روش، محدودیت، و اینکه کدام ادعا با شواهد موجود قابل سنجش است. شرکت‌کنندگان یک ادعای عمومی (خبر یا تبلیغ) را با همان روش می‌سنجند.",
+      "duration_minutes": 60,
+      "topics": [
+        "مسئله و فرضیه",
+        "روش و baseline",
+        "محدودیت و بازتولیدپذیری",
+        "قاعده ارجاع: عدد بدون منبع، شایعه است"
+      ],
+      "proposed_slots": [
+        {
+          "jalali": "1405-09-26",
+          "gregorian": "2026-12-17",
+          "weekday_fa": "پنجشنبه",
+          "start_local": "16:00",
+          "timezone": "Asia/Tehran",
+          "duration_minutes": 75
+        },
+        {
+          "jalali": "1405-09-28",
+          "gregorian": "2026-12-19",
+          "weekday_fa": "شنبه",
+          "start_local": "18:00",
+          "timezone": "Asia/Tehran",
+          "duration_minutes": 75
+        }
+      ],
+      "status": "proposed-unconfirmed",
+      "date": null,
+      "format": "online",
+      "platform": "unconfirmed",
+      "capacity_note_fa": "ظرفیت هر جلسه پیش از اعلام عمومی باید تأیید شود؛ عدد قطعی اعلام نمی‌شود.",
+      "requirements": [
+        "facilitator-confirmation",
+        "online-platform-confirmation",
+        "session-authorization"
+      ],
+      "planning_rule_fa": "ساعت‌های بالا پیشنهادی و تأییدنشده‌اند. یک ساعت فقط پس از تأیید تسهیل‌گر و مجوز جلسه به تاریخ قطعی تبدیل می‌شود.",
+      "note_fa": "این جلسه آنلاین است و به محل یا رایانه نیاز ندارد؛ با این حال همچنان به تسهیل‌گر و مجوز نیاز دارد."
+    },
+    {
+      "id": "online-iot-robotics-sim",
+      "title": "جلسه آنلاین: ربات در شبیه‌ساز، از سنسور تا داشبورد",
+      "type": "online-workshop",
+      "description_fa": "چون سخت‌افزار کامل نیست، این جلسه در شبیه‌ساز اجرا می‌شود: یک سنسور، یک پروتکل، یک داشبورد. خروجی جلسه یک مدار شبیه‌سازی‌شده و یک نمودار داده است، نه قطعه فیزیکی.",
+      "duration_minutes": 75,
+      "topics": [
+        "مدار ساده در شبیه‌ساز",
+        "I2C و MQTT در حد مفهوم",
+        "داشبورد داده",
+        "مستندسازی عیب‌یابی"
+      ],
+      "proposed_slots": [
+        {
+          "jalali": "1405-09-27",
+          "gregorian": "2026-12-18",
+          "weekday_fa": "جمعه",
+          "start_local": "17:00",
+          "timezone": "Asia/Tehran",
+          "duration_minutes": 75
+        },
+        {
+          "jalali": "1405-09-28",
+          "gregorian": "2026-12-19",
+          "weekday_fa": "شنبه",
+          "start_local": "19:00",
+          "timezone": "Asia/Tehran",
+          "duration_minutes": 75
+        }
+      ],
+      "status": "proposed-unconfirmed",
+      "date": null,
+      "format": "online",
+      "platform": "unconfirmed",
+      "capacity_note_fa": "ظرفیت هر جلسه پیش از اعلام عمومی باید تأیید شود؛ عدد قطعی اعلام نمی‌شود.",
+      "requirements": [
+        "facilitator-confirmation",
+        "online-platform-confirmation",
+        "session-authorization"
+      ],
+      "planning_rule_fa": "ساعت‌های بالا پیشنهادی و تأییدنشده‌اند. یک ساعت فقط پس از تأیید تسهیل‌گر و مجوز جلسه به تاریخ قطعی تبدیل می‌شود.",
+      "note_fa": "این جلسه آنلاین است و به محل یا رایانه نیاز ندارد؛ با این حال همچنان به تسهیل‌گر و مجوز نیاز دارد."
     }
   ],
   "references": [
@@ -313,6 +528,11 @@
       "date": "2026-12-09",
       "actor": "assistant-draft",
       "summary": "افزودن دوره پیشنهادی برنامه‌ریزی دوهفته‌ای SACE و TechnoFan از ۲۸ آذر تا ۱۵ دی با هشت جلسه موضوعی؛ تاریخ و مکان جلسه‌ها تأییدنشده‌اند."
+    },
+    {
+      "date": "2026-12-12",
+      "change_fa": "پنج جلسه آنلاین برای هفته آینده (۲۱ تا ۲۸ آذر ۱۴۰۵) به‌عنوان پیشنهاد افزوده شد. هیچ تاریخ قطعی اعلام نشده است: هر رویداد date=null و status=proposed-unconfirmed دارد و ساعت‌ها در proposed_slots به‌صورت پیشنهادی نگه‌داری می‌شوند.",
+      "scope": "events"
     }
   ],
   "supporting_documents": [

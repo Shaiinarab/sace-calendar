@@ -53,6 +53,51 @@ jobs:
           assert data["policy"]["selected_resume_after"]=="1406-01-16"
           print(f"Calendar policy checks passed: {len(events)} events, {len(periods)} blackout periods.")
           PY
+      - name: Validate proposed slots (Jalali <-> Gregorian)
+        run: |
+          python3 - <<'PY'
+          import datetime, json, re
+          from pathlib import Path
+          data=json.loads(Path("calendar.json").read_text(encoding="utf-8"))
+          periods=data["policy"]["blackout_periods"]
+
+          def j2g(jy, jm, jd):
+              jy += 1595
+              days = -355668 + (365*jy) + ((jy//33)*8) + (((jy%33)+3)//4) + jd
+              days += (jm-1)*31 if jm < 7 else ((jm-7)*30 + 186)
+              gy = 400*(days//146097); days %= 146097
+              if days > 36524:
+                  days -= 1; gy += 100*(days//36524); days %= 36524
+                  if days >= 365: days += 1
+              gy += 4*(days//1461); days %= 1461
+              if days > 365: gy += (days-1)//365; days = (days-1)%365
+              gd = days + 1
+              leap = (gy%4==0 and gy%100!=0) or gy%400==0
+              sal=[0,31,29 if leap else 28,31,30,31,30,31,31,30,31,30,31]
+              gm=0
+              while gm < 12 and gd > sal[gm+1]:
+                  gd -= sal[gm+1]; gm += 1
+              return gy, gm+1, gd
+
+          # The converter itself is checked against dates already trusted in the file.
+          assert j2g(1405,9,21) == (2026,12,12)
+          assert j2g(1405,10,15) == (2027,1,5)
+
+          slots = 0
+          for e in data["events"]:
+              if not e.get("proposed_slots"):
+                  continue
+              assert e["status"] == "proposed-unconfirmed", f"Only an unconfirmed event may carry proposed slots: {e['id']}"
+              assert e.get("date") is None, f"Event carrying proposed slots must have date=null: {e['id']}"
+              for s in e["proposed_slots"]:
+                  assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", s["jalali"]), f"Bad jalali slot: {e['id']}"
+                  assert re.fullmatch(r"\d{2}:\d{2}", s["start_local"]), f"Bad slot time: {e['id']}"
+                  y,m,d = map(int, s["jalali"].split("-"))
+                  assert j2g(y,m,d) == tuple(map(int, s["gregorian"].split("-"))), f"Jalali/Gregorian mismatch: {e['id']} {s['jalali']}"
+                  assert not any(p["start"] <= s["jalali"] <= p["end"] for p in periods), f"Proposed slot falls in blackout: {e['id']} {s['jalali']}"
+                  slots += 1
+          print(f"Proposed-slot checks passed: {slots} slots, all Jalali dates agree with Gregorian.")
+          PY
       - name: Validate HTML structure
         run: |
           python3 - <<'PY'

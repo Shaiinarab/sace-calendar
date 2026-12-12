@@ -82,6 +82,21 @@
     });
   }
 
+  // A proposed slot is NOT a scheduled event. It never enters exactEvents(),
+  // never sets event.date, and is always rendered with an explicit
+  // "unconfirmed" label — so the calendar can show next week's plan without
+  // publishing a date the association has not authorised yet.
+  function proposedSlotsFor(dateKey) {
+    var found = [];
+    (data.events || []).forEach(function (event) {
+      if (event.status === "cancelled") return;
+      (event.proposed_slots || []).forEach(function (slot) {
+        if (slot.jalali === dateKey) found.push({ event: event, slot: slot });
+      });
+    });
+    return found;
+  }
+
   function statusLabel(status) {
     var labels = {
       "proposed-unconfirmed": "پیشنهادی، تأییدنشده",
@@ -111,7 +126,15 @@
           escapeHtml(statusLabel(event.status)) + "</span>";
       });
     }
-    if (!blackout && !events.length) html += "<span>رویداد قطعی ثبت نشده است.</span>";
+    var proposals = proposedSlotsFor(dateKey);
+    proposals.forEach(function (item) {
+      html += "<span class='proposal-line'>⏱ پیشنهاد " +
+        escapeHtml(item.slot.start_local) + " · " + escapeHtml(item.event.title) +
+        " <em>(تأییدنشده)</em></span>";
+    });
+    if (!blackout && !events.length && !proposals.length) {
+      html += "<span>رویداد قطعی ثبت نشده است.</span>";
+    }
     document.getElementById("selectedDay").innerHTML = html;
   }
 
@@ -145,15 +168,22 @@
       var isCurrentMonth = parts.year === viewYear && parts.month === viewMonth;
       var blackout = blackoutFor(dateKey);
       var events = exactEvents(dateKey);
+      var proposals = proposedSlotsFor(dateKey);
       var todayKey = keyOf(jalaliParts(new Date()));
       var className = "calendar-day" +
         (isCurrentMonth ? "" : " outside") +
         (dateKey === todayKey ? " today" : "") +
         (blackout ? " blocked" : "") +
+        (proposals.length && !events.length ? " proposed" : "") +
         (dateKey === selectedKey ? " selected" : "");
       var aria = monthNames[parts.month - 1] + " " + parts.day + " " + parts.year;
       if (blackout) aria += "، بازه ممنوع";
       if (events.length) aria += "، " + events.map(function (event) { return event.title; }).join("، ");
+      if (proposals.length) {
+        aria += "، پیشنهاد تأییدنشده: " + proposals.map(function (item) {
+          return item.event.title + " ساعت " + item.slot.start_local;
+        }).join("، ");
+      }
 
       html += "<button type='button' class='" + className + "' data-day='" +
         dateKey + "' aria-label='" + escapeHtml(aria) + "'>";
@@ -162,6 +192,8 @@
         html += "<span class='day-label blocked-label'>عدم برنامه</span>";
       } else if (events.length) {
         html += "<span class='event-marker'>" + escapeHtml(events[0].title) + "</span>";
+      } else if (proposals.length) {
+        html += "<span class='day-label proposal-label'>پیشنهاد</span>";
       }
       html += "</button>";
     }
@@ -193,6 +225,14 @@
         event.planning_window ? "دوره برنامه‌ریزی: " + event.planning_window.start + " تا " + event.planning_window.end :
         event.available_after ? "زودتر از " + event.available_after + " برنامه‌ریزی نشود" :
         "بدون تاریخ";
+      var slots = event.proposed_slots ? "<div class='session-list'>" +
+        event.proposed_slots.map(function (slot) {
+          return "<div class='session proposal'><b>" +
+            escapeHtml(slot.weekday_fa + " " + slot.jalali + " · " + slot.start_local) +
+            "</b><span>" +
+            escapeHtml((slot.duration_minutes || event.duration_minutes || 0) + " دقیقه · پیشنهادی، تأییدنشده · برابر " + slot.gregorian) +
+            "</span></div>";
+        }).join("") + "</div>" : "";
       var topics = event.topics ? "<ul>" + event.topics.map(function (topic) {
         return "<li>" + escapeHtml(topic) + "</li>";
       }).join("") + "</ul>" : "";
@@ -209,7 +249,7 @@
         escapeHtml(when) + "</span></div><h3>" +
         escapeHtml(event.title) + "</h3><p>" +
         escapeHtml(event.description_fa || "") + "</p>" +
-        topics + sessions +
+        slots + topics + sessions +
         (event.window_note_fa ? "<p class='note'>" + escapeHtml(event.window_note_fa) + "</p>" : "") +
         (event.note_fa ? "<p class='note'>" + escapeHtml(event.note_fa) + "</p>" : "") +
         (event.planning_rule_fa ? "<p class='note'>" + escapeHtml(event.planning_rule_fa) + "</p>" : "") +
@@ -252,6 +292,27 @@
             event.window.start > event.window.end) {
           throw new Error("پنجره زمانی رویداد معتبر نیست: " + escapeHtml(event.id));
         }
+      }
+      if (event.proposed_slots) {
+        if (!Array.isArray(event.proposed_slots)) {
+          throw new Error("ساعت‌های پیشنهادی باید فهرست باشند: " + escapeHtml(event.id));
+        }
+        if (event.date || event.status === "confirmed") {
+          throw new Error("رویداد دارای تاریخ قطعی نباید ساعت پیشنهادی داشته باشد: " + escapeHtml(event.id));
+        }
+        event.proposed_slots.forEach(function (slot) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(slot.jalali || "") ||
+              !/^\d{4}-\d{2}-\d{2}$/.test(slot.gregorian || "") ||
+              !/^\d{2}:\d{2}$/.test(slot.start_local || "")) {
+            throw new Error("ساعت پیشنهادی معتبر نیست: " + escapeHtml(event.id));
+          }
+          var blockedSlot = object.policy.blackout_periods.some(function (period) {
+            return slot.jalali >= period.start && slot.jalali <= period.end;
+          });
+          if (blockedSlot) {
+            throw new Error("ساعت پیشنهادی در بازه ممنوع قرار دارد: " + escapeHtml(event.id));
+          }
+        });
       }
     });
     return true;
